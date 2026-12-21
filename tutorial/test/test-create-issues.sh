@@ -79,6 +79,12 @@ test_first_run_creates_all_issues() {
         "$(grep '^issue create' "${GH_CALLS}" | head -n 1)"
 }
 
+test_first_run_tells_the_next_step() {
+    prepare_clone git@github.com:someone/sample.git
+    run_script y sample
+    assert_output_has "Assign an issue to the GitHub account of the token, and add the label factory, to give it to the factory."
+}
+
 test_second_run_creates_nothing() {
     prepare_clone https://github.com/someone/sample.git
     run_script y sample
