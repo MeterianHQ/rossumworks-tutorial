@@ -106,7 +106,7 @@ main() {
         return
     fi
     create_issues "${repository}" "${new_files[@]}"
-    echo "Add the label factory to an issue to give it to the factory."
+    echo "Assign an issue to the GitHub account of the token, and add the label factory, to give it to the factory."
 }
 
 main "$@"
